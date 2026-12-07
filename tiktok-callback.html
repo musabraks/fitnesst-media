@@ -126,6 +126,15 @@
       desc.textContent = errDesc || err;
       box.hidden = false;
       box.textContent = "error=" + err;
+    } else if (window.location.search || window.location.hash) {
+      title.textContent = "Returned from TikTok";
+      desc.textContent = "Callback parameters received:";
+      const lines = [];
+      params.forEach((v, k) => lines.push(k + " = " + v));
+      if (window.location.hash) lines.push("hash = " + window.location.hash);
+      box.hidden = false;
+      box.style.whiteSpace = "pre-wrap";
+      box.textContent = lines.join("\n") + "\n\n" + window.location.href;
     } else {
       title.textContent = "Ready for TikTok OAuth";
       desc.textContent = "Add this exact URL as your Redirect URI in the TikTok Developer Portal (Login Kit for Web), then run tiktok_auth.py on your Mac.";
